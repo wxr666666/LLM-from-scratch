@@ -1,0 +1,8 @@
+torch>=2.3
+numpy>=1.24
+PyYAML>=6.0
+tokenizers>=0.15
+tqdm>=4.66
+packaging>=24.0
+psutil>=5.9
+ninja>=1.11

@@ -1,0 +1,13 @@
+{
+  "vocab_size": 32768,
+  "special_tokens": [
+    "<pad>",
+    "<bos>",
+    "<eos>",
+    "<unk>"
+  ],
+  "bos_id": 1,
+  "eos_id": 2,
+  "pad_id": 0,
+  "unk_id": 3
+}

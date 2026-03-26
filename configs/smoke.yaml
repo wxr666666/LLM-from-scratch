@@ -1,0 +1,45 @@
+seed: 42
+project_name: smoke
+
+paths:
+  train_bin: data/tokenized/debug_train.bin
+  valid_bin: data/tokenized/debug_valid.bin
+  tokenizer_json: data/tokenizer/tokenizer_smoke.json
+  checkpoint_dir: checkpoints/smoke
+  log_dir: logs/smoke
+
+model:
+  vocab_size: 32768
+  max_seq_len: 1024
+  d_model: 768
+  n_layers: 12
+  q_heads: 12
+  kv_heads: 4
+  head_dim: 64
+  ffn_hidden: 2048
+  dropout: 0.0
+  tie_embeddings: true
+  bias: false
+  gradient_checkpointing: true
+  use_flash_attention: true
+  flash_attention_deterministic: false
+
+train:
+  total_steps: 3000
+  micro_batch_size: 8
+  grad_accum_steps: 8
+  max_grad_norm: 1.0
+  learning_rate: 3.0e-4
+  min_lr_ratio: 0.1
+  warmup_steps: 200
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  log_interval: 10
+  eval_interval: 200
+  eval_batches: 40
+  save_interval: 200
+  num_workers: 0
+  compile: false
+  precision: bf16
+  device: cuda
